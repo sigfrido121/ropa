@@ -38,6 +38,13 @@ bun run build && ./deploy/deploy.sh
 `deploy/deploy.sh` sincroniza `dist/` y `deploy/` a `vps:/home/ubuntu/projects/ropa` y
 levanta el contenedor `ropa-web` (nginx en la red `ngnx-cloudflare_internal`).
 
+Si estás trabajando **en el VPS** (el repo vive en `/home/ubuntu/ropa`), el build es local y
+el deploy también:
+
+```bash
+bun run build && HOST=local ./deploy/deploy.sh
+```
+
 Para que el túnel lo publique hubo que agregar una sola regla en
 `/mnt/server/cloudflared/config.yml`:
 
