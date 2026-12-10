@@ -1,8 +1,19 @@
 # Ropa
 
-App nativa de iPhone/iPad para saber **qué ropa tenés y dónde está**: casa, segunda residencia, mochila, valija, ropa sucia. No es una app de styling.
+App de iPhone/iPad para saber **qué ropa tenés y dónde está**: casa, segunda residencia, mochila, valija, ropa sucia. No es una app de styling.
 
-El plan completo del MVP está en [`docs/PLAN.md`](docs/PLAN.md).
+Hay dos implementaciones del mismo producto:
+
+| | [`web/`](web) — PWA | `Ropa/` — SwiftUI |
+|---|---|---|
+| Es la app de todos los días | ✅ | — |
+| Caduca | No | Sí, 7 días (cuenta gratis de Apple) |
+| Costo | $0 | $0 |
+| Plan | [`docs/PLAN-WEB.md`](docs/PLAN-WEB.md) | [`docs/PLAN.md`](docs/PLAN.md) |
+
+La versión Swift queda como laboratorio: sirve para validar el modelo de datos, no para duplicar el producto. El resto de este README es sobre la versión nativa.
+
+# Ropa (SwiftUI)
 
 ## Estado actual
 
