@@ -8,7 +8,9 @@ options:
 
 settings:
   base:
-    SWIFT_VERSION: "6.0"
+    # Swift 5 language mode on purpose: the whole scaffold is written without a compiler
+    # available, so we avoid Swift 6 strict concurrency errors until the first build passes.
+    SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
 
 targets:
