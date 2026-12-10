@@ -5,16 +5,38 @@ services:
     image: nginx:alpine
     container_name: ropa-web
     restart: unless-stopped
+    depends_on:
+      - api
     volumes:
       - ./site:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - ngnx-cloudflare_internal
+      - default
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/manifest.webmanifest"]
       interval: 30s
       timeout: 3s
       retries: 3
+
+  api:
+    image: oven/bun:1
+    container_name: ropa-api
+    restart: unless-stopped
+    working_dir: /app/server
+    command: ["bun", "src/api.ts"]
+    environment:
+      - PORT=3000
+      - ROPA_DATA_DIR=/app/data
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_ALLOWED_CHAT_IDS=${TELEGRAM_ALLOWED_CHAT_IDS:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash-lite}
+    volumes:
+      - ./server:/app/server:ro
+      - ./data:/app/data
+    networks:
+      - default
 
 networks:
   ngnx-cloudflare_internal:

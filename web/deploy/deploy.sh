@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ships the built shell to the VPS over the existing Cloudflare tunnel.
+# Ships the built shell + API to the VPS over the existing Cloudflare tunnel.
 #
 #   from the Mac:  bun run build && ./deploy/deploy.sh
 #   on the VPS:    bun run build && HOST=local ./deploy/deploy.sh
@@ -19,13 +19,20 @@ if [ ! -d dist ]; then
 fi
 
 if [ "$HOST" = "local" ]; then
-  mkdir -p "$TARGET/site"
+  mkdir -p "$TARGET/site" "$TARGET/server/src" "$TARGET/data/images" "$TARGET/data/backups"
   rsync -az --delete dist/ "$TARGET/site/"
   rsync -az deploy/docker-compose.yml deploy/nginx.conf "$TARGET/"
+  rsync -az --delete ../server/src/ "$TARGET/server/src/"
+  rsync -az ../server/package.json "$TARGET/server/package.json"
+  [ -f ../server/bun.lock ] && rsync -az ../server/bun.lock "$TARGET/server/bun.lock" || true
   (cd "$TARGET" && docker compose up -d --remove-orphans && docker compose ps)
 else
+  ssh "$HOST" "mkdir -p $TARGET/site $TARGET/server/src $TARGET/data/images $TARGET/data/backups"
   rsync -az --delete dist/ "$HOST:$TARGET/site/"
   rsync -az deploy/docker-compose.yml deploy/nginx.conf "$HOST:$TARGET/"
+  rsync -az --delete ../server/src/ "$HOST:$TARGET/server/src/"
+  rsync -az ../server/package.json "$HOST:$TARGET/server/package.json"
+  [ -f ../server/bun.lock ] && rsync -az ../server/bun.lock "$HOST:$TARGET/server/bun.lock" || true
   ssh "$HOST" "cd $TARGET && docker compose up -d --remove-orphans && docker compose ps"
 fi
 

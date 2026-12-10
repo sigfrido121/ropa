@@ -2,15 +2,15 @@
 
 /* iOS system palette (dark). Kept as tokens so screens never hardcode hex values. */
 @theme {
-  --color-system-bg: #000000;
-  --color-surface: #1c1c1e;
-  --color-surface-2: #2c2c2e;
-  --color-surface-3: #3a3a3c;
-  --color-label: #ffffff;
-  --color-label-2: rgb(235 235 245 / 0.6);
-  --color-label-3: rgb(235 235 245 / 0.3);
-  --color-accent: #0a84ff;
-  --color-hairline: rgb(255 255 255 / 0.14);
+  --color-system-bg: #0b0b0c;
+  --color-surface: #17181a;
+  --color-surface-2: #232528;
+  --color-surface-3: #32343a;
+  --color-label: #f5f5f7;
+  --color-label-2: rgb(235 235 245 / 0.64);
+  --color-label-3: rgb(235 235 245 / 0.34);
+  --color-accent: #4da3ff;
+  --color-hairline: rgb(255 255 255 / 0.10);
 }
 
 @layer base {

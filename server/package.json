@@ -1,0 +1,14 @@
+{
+  "name": "ropa-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/api.ts",
+    "start": "bun src/api.ts",
+    "cli": "bun src/cli.ts",
+    "telegram": "bun src/telegram.ts"
+  },
+  "dependencies": {
+    "hono": "^4.7.10"
+  }
+}

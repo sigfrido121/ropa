@@ -2,10 +2,16 @@
 
 La app de todos los días: se agrega a la pantalla de inicio del iPhone y del iPad, abre sin barra de Safari y **no caduca**. Plan completo en [`../docs/PLAN-WEB.md`](../docs/PLAN-WEB.md).
 
-## Estado: Fase 0 — armazón
+## Estado: Fase 1/2 — base local + uso diario
 
 - Shell instalable con tab bar, barras translúcidas y safe areas.
-- **Todavía no hay datos.** La base local (Dexie) entra en la Fase 1.
+- Base local con Dexie (IndexedDB): `places`, `garments`, `events`, `images`, `meta`.
+- Seed inicial: Casa, Segunda residencia, Mochila.
+- Alta de prenda con foto (thumb + preview en JPEG), categoría, estado y lugar.
+- Armario agrupado por lugar, con búsqueda y filtro Limpias/Todo.
+- Detalle de prenda: mover de lugar, marcar “La usé”, marcar limpia, cambiar estado, borrar.
+- Lugares listados desde la base y alta de nuevos lugares/contenedores.
+- Sin backend, sin sync. Todo queda en el dispositivo.
 
 ## Correr
 
@@ -21,51 +27,25 @@ Node está roto en esta máquina (`libsimdjson`), por eso los scripts llaman a `
 ```bash
 bun run build                                  # tsc --noEmit + vite build
 python3 -m http.server 4173 --directory dist    # sirve el build
-bun scripts/shots.ts                            # capturas emulando iPhone y iPad
 ```
 
-`scripts/shots.ts` usa el Chrome ya instalado (`channel: "chrome"`), así que no descarga navegadores. Sirve para ver el layout, no reemplaza la prueba en el iPhone real.
+`scripts/shots.ts` usa Chrome instalado en el sistema (`channel: "chrome"`). En este entorno no está disponible, así que no reemplaza la prueba en dispositivo real.
 
 ## Deploy
 
-Vive en **https://ropa.elchuloflaco.org** y se sirve desde el VPS por el túnel de Cloudflare
-que ya usa el resto del servidor — sin puertos abiertos ni certificados que renovar.
+Vive en **https://ropa.elchuloflaco.org** y se sirve desde el VPS por el túnel de Cloudflare.
 
 ```bash
 bun run build && ./deploy/deploy.sh
 ```
 
-`deploy/deploy.sh` sincroniza `dist/` y `deploy/` a `vps:/home/ubuntu/projects/ropa` y
-levanta el contenedor `ropa-web` (nginx en la red `ngnx-cloudflare_internal`).
+## Verificación pendiente (dispositivo real)
 
-Si estás trabajando **en el VPS** (el repo vive en `/home/ubuntu/ropa`), el build es local y
-el deploy también:
-
-```bash
-bun run build && HOST=local ./deploy/deploy.sh
-```
-
-Para que el túnel lo publique hubo que agregar una sola regla en
-`/mnt/server/cloudflared/config.yml`:
-
-```yaml
-  - hostname: ropa.elchuloflaco.org
-    service: http://ropa-web:80
-```
-
-y reiniciar `docker restart cloudflared`. El DNS se creó con
-`cloudflared tunnel --origincert /etc/cloudflared/cert.pem route dns <tunnel-id> ropa.elchuloflaco.org`.
-
-## Verificación de la Fase 0
-
-- [x] Compila sin errores de TypeScript.
-- [x] Sin overflow horizontal en 390 y en 834 (medido con Playwright).
-- [x] Service worker activo; recarga **sin red** y la app sigue abriendo (probado contra el dominio real).
-- [x] Título grande que colapsa, barra translúcida al scrollear, contenido pasando por debajo de la tab bar.
-- [ ] Agregada a la pantalla de inicio: abre sin barra de Safari y respeta el notch. **Requiere el iPhone.**
-
-Para el último punto: abrir `https://ropa.elchuloflaco.org` en Safari, botón Compartir →
-*Agregar a pantalla de inicio*. Tiene que abrir sin barra de Safari y sin el botón de recargar.
+- [ ] Cerrar y reabrir la app: las prendas siguen ahí.
+- [ ] Agregar 10 prendas reales con foto.
+- [ ] Mover una prenda entre lugares y confirmar que aparece en el grupo correcto.
+- [ ] Marcar “La usé” y ver el cambio de estado/contador.
+- [ ] Agregada a la pantalla de inicio: abre sin barra de Safari y respeta el notch.
 
 ## Convenciones
 
