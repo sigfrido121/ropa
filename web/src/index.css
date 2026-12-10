@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* iOS system palette (dark). Kept as tokens so screens never hardcode hex values. */
+@theme {
+  --color-system-bg: #000000;
+  --color-surface: #1c1c1e;
+  --color-surface-2: #2c2c2e;
+  --color-surface-3: #3a3a3c;
+  --color-label: #ffffff;
+  --color-label-2: rgb(235 235 245 / 0.6);
+  --color-label-3: rgb(235 235 245 / 0.3);
+  --color-accent: #0a84ff;
+  --color-hairline: rgb(255 255 255 / 0.14);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-system-bg);
+    color: var(--color-label);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+
+    /* Native feel: no document bounce, no double-tap zoom, no blue flash. */
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Safari zooms into any field under 16px. Never let it. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    -webkit-user-select: auto;
+    user-select: auto;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scroll containers must not chain their bounce to the page. */
+@utility scroll-native {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
