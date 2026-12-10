@@ -1,0 +1,17 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# XcodeGen output
+Ropa.xcodeproj/
+
+# macOS
+.DS_Store
+
+# Swift
+.swiftpm/
+Package.resolved

@@ -1,0 +1,47 @@
+name: Ropa
+options:
+  bundleIdPrefix: com.alex
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  Ropa:
+    type: application
+    platform: iOS
+    sources:
+      - path: Ropa
+    entitlements:
+      path: Config/Ropa.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.alex.ropa
+        com.apple.developer.icloud-services:
+          - CloudKit
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Ropa
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: Se necesita acceso a las fotos para agregar prendas al armario.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alex.ropa
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
