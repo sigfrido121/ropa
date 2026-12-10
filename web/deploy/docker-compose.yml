@@ -1,0 +1,21 @@
+# Served through the existing Cloudflare tunnel (no host ports, no public IP).
+# The tunnel reaches this container by name over ngnx-cloudflare_internal.
+services:
+  web:
+    image: nginx:alpine
+    container_name: ropa-web
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - ngnx-cloudflare_internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "http://127.0.0.1/manifest.webmanifest"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+networks:
+  ngnx-cloudflare_internal:
+    external: true

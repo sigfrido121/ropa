@@ -26,13 +26,39 @@ bun scripts/shots.ts                            # capturas emulando iPhone y iPa
 
 `scripts/shots.ts` usa el Chrome ya instalado (`channel: "chrome"`), así que no descarga navegadores. Sirve para ver el layout, no reemplaza la prueba en el iPhone real.
 
+## Deploy
+
+Vive en **https://ropa.elchuloflaco.org** y se sirve desde el VPS por el túnel de Cloudflare
+que ya usa el resto del servidor — sin puertos abiertos ni certificados que renovar.
+
+```bash
+bun run build && ./deploy/deploy.sh
+```
+
+`deploy/deploy.sh` sincroniza `dist/` y `deploy/` a `vps:/home/ubuntu/projects/ropa` y
+levanta el contenedor `ropa-web` (nginx en la red `ngnx-cloudflare_internal`).
+
+Para que el túnel lo publique hubo que agregar una sola regla en
+`/mnt/server/cloudflared/config.yml`:
+
+```yaml
+  - hostname: ropa.elchuloflaco.org
+    service: http://ropa-web:80
+```
+
+y reiniciar `docker restart cloudflared`. El DNS se creó con
+`cloudflared tunnel --origincert /etc/cloudflared/cert.pem route dns <tunnel-id> ropa.elchuloflaco.org`.
+
 ## Verificación de la Fase 0
 
 - [x] Compila sin errores de TypeScript.
 - [x] Sin overflow horizontal en 390 y en 834 (medido con Playwright).
-- [x] Service worker activo; recarga **sin red** y la app sigue abriendo.
+- [x] Service worker activo; recarga **sin red** y la app sigue abriendo (probado contra el dominio real).
 - [x] Título grande que colapsa, barra translúcida al scrollear, contenido pasando por debajo de la tab bar.
 - [ ] Agregada a la pantalla de inicio: abre sin barra de Safari y respeta el notch. **Requiere el iPhone.**
+
+Para el último punto: abrir `https://ropa.elchuloflaco.org` en Safari, botón Compartir →
+*Agregar a pantalla de inicio*. Tiene que abrir sin barra de Safari y sin el botón de recargar.
 
 ## Convenciones
 
